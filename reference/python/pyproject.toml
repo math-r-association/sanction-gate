@@ -1,0 +1,23 @@
+[project]
+name = "sanction-gate-ref"
+version = "0.1.0.dev0"
+description = "Reference implementation of the Sanction Gate A2A extension on a2a-sdk (synthetic fixture)"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+authors = [{ name = "Association Math.R" }]
+dependencies = [
+  "a2a-sdk[http-server]==1.3.0",
+  "uvicorn>=0.30",
+  "httpx>=0.27",
+]
+
+[project.urls]
+Specification = "https://mathr.ch/spec/sanction-gate/v0.3"
+Extension = "https://mathr.ch/ext/sanction-gate/v1"
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["sanction_gate_ref"]

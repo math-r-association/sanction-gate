@@ -1,0 +1,474 @@
+{
+  "scope": "local synthetic example on a2a-sdk; not human authenticity or conformance",
+  "scenarios": [
+    {
+      "scenario": "approved",
+      "final": {
+        "id": "acd59814-cf2f-46b1-a90f-b8aa2c8b7aec",
+        "contextId": "54cdb47c-5235-486a-b163-f867a272531c",
+        "status": {
+          "state": "TASK_STATE_COMPLETED",
+          "message": {
+            "messageId": "7fd1079b-78c8-4286-99ad-8c0a37710494",
+            "contextId": "54cdb47c-5235-486a-b163-f867a272531c",
+            "taskId": "acd59814-cf2f-46b1-a90f-b8aa2c8b7aec",
+            "role": "ROLE_AGENT",
+            "parts": [
+              {
+                "text": "effect-committed"
+              }
+            ],
+            "metadata": {
+              "https://mathr.ch/ext/sanction-gate/v1/gate": {
+                "basis": "effect-committed",
+                "fixtureOnly": true,
+                "outcome": "admitted",
+                "hashCanon": "local-release/1 restricted ASCII compact sorted JSON",
+                "proposalHash": "sha256:4bed929e24e55d5ca46558a1a114e0556209dde19146d2a90dab2934430cbe1b",
+                "class": "R2"
+              }
+            }
+          },
+          "timestamp": "2026-11-29T16:31:56.913051Z"
+        },
+        "artifacts": [
+          {
+            "artifactId": "receipts-acd59814-cf2f-46b1-a90f-b8aa2c8b7aec",
+            "name": "sanction-receipts",
+            "parts": [
+              {
+                "data": {
+                  "receiptId": "urn:sanction-receipt:faee9540-ce44-456a-887e-8edf0032d0c1",
+                  "sanctions": [
+                    {
+                      "validUntil": "2026-11-29T16:32:56.889571Z",
+                      "authenticity": "procedural",
+                      "evidenceRef": "synthetic:operator-confirmation:2718add5-7bcc-4d96-a315-b0dc279f2fc3",
+                      "signedAt": "2026-11-29T16:31:56.889571Z",
+                      "steward": "fixture:operator",
+                      "fixtureOnly": true
+                    }
+                  ],
+                  "proposalHash": "sha256:4bed929e24e55d5ca46558a1a114e0556209dde19146d2a90dab2934430cbe1b",
+                  "receivedAt": null,
+                  "outcome": "admitted",
+                  "class": "R2",
+                  "basis": "synthetic-approval",
+                  "assembledAt": "2026-11-29T16:31:56.889821Z",
+                  "effectAt": null,
+                  "fixtureOnly": true,
+                  "dispatchedAt": null,
+                  "prevReceipt": null,
+                  "taskId": "acd59814-cf2f-46b1-a90f-b8aa2c8b7aec",
+                  "classBasis": "synthetic-policy:gate-local-release"
+                },
+                "metadata": {
+                  "https://mathr.ch/ext/sanction-gate/v1/receipt": true
+                }
+              },
+              {
+                "data": {
+                  "receiptId": "urn:sanction-receipt:28796029-0de2-4db8-a344-d4c5c2e56358",
+                  "sanctions": [
+                    {
+                      "validUntil": "2026-11-29T16:32:56.889571Z",
+                      "authenticity": "procedural",
+                      "evidenceRef": "synthetic:operator-confirmation:2718add5-7bcc-4d96-a315-b0dc279f2fc3",
+                      "signedAt": "2026-11-29T16:31:56.889571Z",
+                      "steward": "fixture:operator",
+                      "fixtureOnly": true
+                    }
+                  ],
+                  "proposalHash": "sha256:4bed929e24e55d5ca46558a1a114e0556209dde19146d2a90dab2934430cbe1b",
+                  "receivedAt": null,
+                  "outcome": "admitted",
+                  "class": "R2",
+                  "basis": "effect-committed",
+                  "assembledAt": "2026-11-29T16:31:56.909895Z",
+                  "effectAt": "2026-11-29T16:31:56.909916Z",
+                  "fixtureOnly": true,
+                  "dispatchedAt": null,
+                  "prevReceipt": "urn:sanction-receipt:faee9540-ce44-456a-887e-8edf0032d0c1",
+                  "taskId": "acd59814-cf2f-46b1-a90f-b8aa2c8b7aec",
+                  "classBasis": "synthetic-policy:gate-local-release"
+                },
+                "metadata": {
+                  "https://mathr.ch/ext/sanction-gate/v1/receipt": true
+                }
+              }
+            ]
+          }
+        ],
+        "history": [
+          {
+            "messageId": "2edb63e6-3f1f-4342-aaca-292b0f77579e",
+            "contextId": "54cdb47c-5235-486a-b163-f867a272531c",
+            "taskId": "acd59814-cf2f-46b1-a90f-b8aa2c8b7aec",
+            "role": "ROLE_AGENT",
+            "parts": [
+              {
+                "text": "awaiting-operator"
+              }
+            ],
+            "metadata": {
+              "https://mathr.ch/ext/sanction-gate/v1/gate": {
+                "basis": "awaiting-operator",
+                "fixtureOnly": true,
+                "proposalHash": "sha256:4bed929e24e55d5ca46558a1a114e0556209dde19146d2a90dab2934430cbe1b",
+                "hashCanon": "local-release/1 restricted ASCII compact sorted JSON",
+                "outcome": "pending",
+                "class": "R2"
+              }
+            }
+          },
+          {
+            "messageId": "1d050acb-4097-421c-ace5-90c263f9cda9",
+            "contextId": "c0fca1b4-45f1-4d9f-8d1d-2932c71c7249",
+            "taskId": "acd59814-cf2f-46b1-a90f-b8aa2c8b7aec",
+            "role": "ROLE_USER",
+            "parts": [
+              {
+                "data": {
+                  "action": {
+                    "tenant": "demo",
+                    "operation": "record-release",
+                    "environment": "sandbox",
+                    "target": "release-17",
+                    "schema": "local-release/1",
+                    "expectedVersion": 0.0,
+                    "payload": "artifact-sha256:synthetic"
+                  },
+                  "operation": "execute"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "protected_effects": 1
+    },
+    {
+      "scenario": "withdrawn",
+      "final": {
+        "id": "759a72cc-40cd-48c8-9010-cc84981e5dbc",
+        "contextId": "502debf2-ba3e-4c05-b71b-1a3411d4145c",
+        "status": {
+          "state": "TASK_STATE_AUTH_REQUIRED",
+          "message": {
+            "messageId": "46920662-f5c9-4515-a644-4c3ead12e62e",
+            "contextId": "502debf2-ba3e-4c05-b71b-1a3411d4145c",
+            "taskId": "759a72cc-40cd-48c8-9010-cc84981e5dbc",
+            "role": "ROLE_AGENT",
+            "parts": [
+              {
+                "text": "grant-withdrawn"
+              }
+            ],
+            "metadata": {
+              "https://mathr.ch/ext/sanction-gate/v1/gate": {
+                "basis": "grant-withdrawn",
+                "fixtureOnly": true,
+                "outcome": "open",
+                "hashCanon": "local-release/1 restricted ASCII compact sorted JSON",
+                "proposalHash": "sha256:ee78c9d061d3eb80ffdd57bd07076e822939be5c5cd6138136355b4c671b1f8d",
+                "class": "R2"
+              }
+            }
+          },
+          "timestamp": "2026-11-29T16:31:56.984250Z"
+        },
+        "artifacts": [
+          {
+            "artifactId": "receipts-759a72cc-40cd-48c8-9010-cc84981e5dbc",
+            "name": "sanction-receipts",
+            "parts": [
+              {
+                "data": {
+                  "receiptId": "urn:sanction-receipt:b754fe8c-6307-4140-99a5-3f961563635b",
+                  "sanctions": [
+                    {
+                      "validUntil": "2026-11-29T16:32:56.955678Z",
+                      "authenticity": "procedural",
+                      "evidenceRef": "synthetic:operator-confirmation:702d7891-9a7d-457b-9ab0-144468c5bd46",
+                      "signedAt": "2026-11-29T16:31:56.955678Z",
+                      "steward": "fixture:operator",
+                      "fixtureOnly": true
+                    }
+                  ],
+                  "proposalHash": "sha256:ee78c9d061d3eb80ffdd57bd07076e822939be5c5cd6138136355b4c671b1f8d",
+                  "receivedAt": null,
+                  "outcome": "admitted",
+                  "class": "R2",
+                  "basis": "synthetic-approval",
+                  "assembledAt": "2026-11-29T16:31:56.955845Z",
+                  "effectAt": null,
+                  "fixtureOnly": true,
+                  "dispatchedAt": null,
+                  "prevReceipt": null,
+                  "taskId": "759a72cc-40cd-48c8-9010-cc84981e5dbc",
+                  "classBasis": "synthetic-policy:gate-local-release"
+                },
+                "metadata": {
+                  "https://mathr.ch/ext/sanction-gate/v1/receipt": true
+                }
+              },
+              {
+                "data": {
+                  "receiptId": "urn:sanction-receipt:aa57e012-281f-4f43-91f1-3f310b88f597",
+                  "sanctions": [
+                    {
+                      "validUntil": "2026-11-29T16:32:56.955678Z",
+                      "authenticity": "procedural",
+                      "evidenceRef": "synthetic:operator-confirmation:702d7891-9a7d-457b-9ab0-144468c5bd46",
+                      "signedAt": "2026-11-29T16:31:56.955678Z",
+                      "steward": "fixture:operator",
+                      "fixtureOnly": true
+                    }
+                  ],
+                  "proposalHash": "sha256:ee78c9d061d3eb80ffdd57bd07076e822939be5c5cd6138136355b4c671b1f8d",
+                  "receivedAt": null,
+                  "outcome": "open",
+                  "class": "R2",
+                  "basis": "withdrawal-acknowledged",
+                  "assembledAt": "2026-11-29T16:31:56.958672Z",
+                  "effectAt": null,
+                  "fixtureOnly": true,
+                  "dispatchedAt": null,
+                  "prevReceipt": "urn:sanction-receipt:b754fe8c-6307-4140-99a5-3f961563635b",
+                  "taskId": "759a72cc-40cd-48c8-9010-cc84981e5dbc",
+                  "classBasis": "synthetic-policy:gate-local-release"
+                },
+                "metadata": {
+                  "https://mathr.ch/ext/sanction-gate/v1/receipt": true
+                }
+              },
+              {
+                "data": {
+                  "receiptId": "urn:sanction-receipt:1c448570-28ea-4ebb-8429-e75f56b97db6",
+                  "sanctions": [
+                    {
+                      "validUntil": "2026-11-29T16:32:56.955678Z",
+                      "authenticity": "procedural",
+                      "evidenceRef": "synthetic:operator-confirmation:702d7891-9a7d-457b-9ab0-144468c5bd46",
+                      "signedAt": "2026-11-29T16:31:56.955678Z",
+                      "steward": "fixture:operator",
+                      "fixtureOnly": true
+                    }
+                  ],
+                  "proposalHash": "sha256:ee78c9d061d3eb80ffdd57bd07076e822939be5c5cd6138136355b4c671b1f8d",
+                  "receivedAt": null,
+                  "outcome": "open",
+                  "class": "R2",
+                  "basis": "grant-withdrawn",
+                  "assembledAt": "2026-11-29T16:31:56.980430Z",
+                  "effectAt": null,
+                  "fixtureOnly": true,
+                  "dispatchedAt": null,
+                  "prevReceipt": "urn:sanction-receipt:aa57e012-281f-4f43-91f1-3f310b88f597",
+                  "taskId": "759a72cc-40cd-48c8-9010-cc84981e5dbc",
+                  "classBasis": "synthetic-policy:gate-local-release"
+                },
+                "metadata": {
+                  "https://mathr.ch/ext/sanction-gate/v1/receipt": true
+                }
+              }
+            ]
+          }
+        ],
+        "history": [
+          {
+            "messageId": "84201c07-3a3a-48c1-842a-a24e25fa8e1f",
+            "contextId": "502debf2-ba3e-4c05-b71b-1a3411d4145c",
+            "taskId": "759a72cc-40cd-48c8-9010-cc84981e5dbc",
+            "role": "ROLE_AGENT",
+            "parts": [
+              {
+                "text": "awaiting-operator"
+              }
+            ],
+            "metadata": {
+              "https://mathr.ch/ext/sanction-gate/v1/gate": {
+                "basis": "awaiting-operator",
+                "fixtureOnly": true,
+                "proposalHash": "sha256:ee78c9d061d3eb80ffdd57bd07076e822939be5c5cd6138136355b4c671b1f8d",
+                "hashCanon": "local-release/1 restricted ASCII compact sorted JSON",
+                "outcome": "pending",
+                "class": "R2"
+              }
+            }
+          },
+          {
+            "messageId": "a7c1c1c4-f7ca-4d81-83fc-39fef50b185e",
+            "contextId": "b646b0e8-5afd-42e6-abda-642a0d40e3b5",
+            "taskId": "759a72cc-40cd-48c8-9010-cc84981e5dbc",
+            "role": "ROLE_USER",
+            "parts": [
+              {
+                "data": {
+                  "action": {
+                    "tenant": "demo",
+                    "operation": "record-release",
+                    "environment": "sandbox",
+                    "target": "release-17",
+                    "schema": "local-release/1",
+                    "expectedVersion": 1.0,
+                    "payload": "artifact-sha256:synthetic"
+                  },
+                  "operation": "execute"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "protected_effects": 0
+    },
+    {
+      "scenario": "action-mismatch",
+      "final": {
+        "id": "8f21c4b3-45db-433d-b60e-527b9c33e71c",
+        "contextId": "d5396731-2129-44e0-8117-e91596bb5c60",
+        "status": {
+          "state": "TASK_STATE_REJECTED",
+          "message": {
+            "messageId": "9ae3736c-3fac-463b-9bc5-d520e23225a1",
+            "contextId": "d5396731-2129-44e0-8117-e91596bb5c60",
+            "taskId": "8f21c4b3-45db-433d-b60e-527b9c33e71c",
+            "role": "ROLE_AGENT",
+            "parts": [
+              {
+                "text": "action-mismatch-policy-denial"
+              }
+            ],
+            "metadata": {
+              "https://mathr.ch/ext/sanction-gate/v1/gate": {
+                "basis": "action-mismatch-policy-denial",
+                "fixtureOnly": true,
+                "outcome": "refused",
+                "hashCanon": "local-release/1 restricted ASCII compact sorted JSON",
+                "proposalHash": "sha256:ee78c9d061d3eb80ffdd57bd07076e822939be5c5cd6138136355b4c671b1f8d",
+                "class": "R2"
+              }
+            }
+          },
+          "timestamp": "2026-11-29T16:31:57.051753Z"
+        },
+        "artifacts": [
+          {
+            "artifactId": "receipts-8f21c4b3-45db-433d-b60e-527b9c33e71c",
+            "name": "sanction-receipts",
+            "parts": [
+              {
+                "data": {
+                  "receiptId": "urn:sanction-receipt:3503c2b7-ead0-4593-8ebe-e3034720f3a5",
+                  "sanctions": [
+                    {
+                      "validUntil": "2026-11-29T16:32:57.028165Z",
+                      "authenticity": "procedural",
+                      "evidenceRef": "synthetic:operator-confirmation:53dae023-c5fb-4cf1-8cde-c7098d3b9c74",
+                      "signedAt": "2026-11-29T16:31:57.028165Z",
+                      "steward": "fixture:operator",
+                      "fixtureOnly": true
+                    }
+                  ],
+                  "proposalHash": "sha256:ee78c9d061d3eb80ffdd57bd07076e822939be5c5cd6138136355b4c671b1f8d",
+                  "receivedAt": null,
+                  "outcome": "admitted",
+                  "class": "R2",
+                  "basis": "synthetic-approval",
+                  "assembledAt": "2026-11-29T16:31:57.028429Z",
+                  "effectAt": null,
+                  "fixtureOnly": true,
+                  "dispatchedAt": null,
+                  "prevReceipt": null,
+                  "taskId": "8f21c4b3-45db-433d-b60e-527b9c33e71c",
+                  "classBasis": "synthetic-policy:gate-local-release"
+                },
+                "metadata": {
+                  "https://mathr.ch/ext/sanction-gate/v1/receipt": true
+                }
+              },
+              {
+                "data": {
+                  "receiptId": "urn:sanction-receipt:833bdf03-29ad-446d-a7da-82536767942d",
+                  "sanctions": [
+                    {
+                      "validUntil": "2026-11-29T16:32:57.028165Z",
+                      "authenticity": "procedural",
+                      "evidenceRef": "synthetic:operator-confirmation:53dae023-c5fb-4cf1-8cde-c7098d3b9c74",
+                      "signedAt": "2026-11-29T16:31:57.028165Z",
+                      "steward": "fixture:operator",
+                      "fixtureOnly": true
+                    }
+                  ],
+                  "proposalHash": "sha256:ee78c9d061d3eb80ffdd57bd07076e822939be5c5cd6138136355b4c671b1f8d",
+                  "receivedAt": null,
+                  "outcome": "refused",
+                  "class": "R2",
+                  "basis": "action-mismatch-policy-denial",
+                  "assembledAt": "2026-11-29T16:31:57.048795Z",
+                  "effectAt": null,
+                  "fixtureOnly": true,
+                  "dispatchedAt": null,
+                  "prevReceipt": "urn:sanction-receipt:3503c2b7-ead0-4593-8ebe-e3034720f3a5",
+                  "taskId": "8f21c4b3-45db-433d-b60e-527b9c33e71c",
+                  "classBasis": "synthetic-policy:gate-local-release"
+                },
+                "metadata": {
+                  "https://mathr.ch/ext/sanction-gate/v1/receipt": true
+                }
+              }
+            ]
+          }
+        ],
+        "history": [
+          {
+            "messageId": "42e78e52-8658-42a0-a810-3fcdb324bc7a",
+            "contextId": "d5396731-2129-44e0-8117-e91596bb5c60",
+            "taskId": "8f21c4b3-45db-433d-b60e-527b9c33e71c",
+            "role": "ROLE_AGENT",
+            "parts": [
+              {
+                "text": "awaiting-operator"
+              }
+            ],
+            "metadata": {
+              "https://mathr.ch/ext/sanction-gate/v1/gate": {
+                "basis": "awaiting-operator",
+                "fixtureOnly": true,
+                "proposalHash": "sha256:ee78c9d061d3eb80ffdd57bd07076e822939be5c5cd6138136355b4c671b1f8d",
+                "hashCanon": "local-release/1 restricted ASCII compact sorted JSON",
+                "outcome": "pending",
+                "class": "R2"
+              }
+            }
+          },
+          {
+            "messageId": "6b515970-65bb-4aef-8a47-668ead375dc6",
+            "contextId": "c31fe4a7-f3bb-45a6-98d5-e5cf9a8511e0",
+            "taskId": "8f21c4b3-45db-433d-b60e-527b9c33e71c",
+            "role": "ROLE_USER",
+            "parts": [
+              {
+                "data": {
+                  "action": {
+                    "tenant": "demo",
+                    "operation": "record-release",
+                    "environment": "sandbox",
+                    "target": "release-18",
+                    "schema": "local-release/1",
+                    "expectedVersion": 1.0,
+                    "payload": "artifact-sha256:synthetic"
+                  },
+                  "operation": "execute"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "protected_effects": 0
+    }
+  ],
+  "resource_effects": 1
+}

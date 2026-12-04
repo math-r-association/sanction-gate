@@ -1,4 +1,4 @@
-The substrate-neutral specification in `spec/` is licensed under **CC BY 4.0**; the separate A2A binding in `a2a-ext/` is licensed under **Apache License 2.0**. Neither directory's licence applies to the other.
+The substrate-neutral specification in `spec/` is licensed under **CC BY 4.0**; the separate A2A binding in `a2a-ext/` and the reference implementation in `reference/python/` are licensed under **Apache License 2.0**. No directory's licence applies to another.
 
 # The Sanction Gate
 
@@ -10,10 +10,11 @@ This repository distributes the documents published at [mathr.ch](https://mathr.
 | --- | --- | --- |
 | [The Sanction Gate](spec/v0.3.md) | v0.3 - Public Research Draft | [CC BY 4.0](spec/LICENSE-CC-BY-4.0.txt) |
 | [A2A extension binding](a2a-ext/v1.md) | v0.1-experimental; extension URI ends in `/v1` | [Apache 2.0](a2a-ext/LICENSE-APACHE-2.0.txt), [NOTICE](a2a-ext/NOTICE) |
+| [Reference implementation (Python, a2a-sdk)](reference/python/README.md) | 0.1.0.dev0 - experimental, synthetic operator fixture | [Apache 2.0](reference/python/LICENSE), [NOTICE](reference/python/NOTICE) |
 
 **A2A extension proposal:** open for maintainer review — [a2aproject/A2A#2250](https://github.com/a2aproject/A2A/issues/2250).
 
-The standalone specification is a research specification and protocol candidate, not a production standard. The A2A binding is an unofficial, experimental proposal, not endorsed by the A2A project or the Linux Foundation. The reference implementation is not yet available.
+The standalone specification is a research specification and protocol candidate, not a production standard. The A2A binding is an unofficial, experimental proposal, not endorsed by the A2A project or the Linux Foundation. The reference implementation in `reference/python/` is an experimental, synthetic fixture: it demonstrates the extension's behaviour on the official A2A Python SDK and makes no conformance or human-identity claim.
 
 ## Canonical sources and citation
 
