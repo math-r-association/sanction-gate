@@ -1,0 +1,2 @@
+a2a:task-TEST-record:attempt-1	unresolved	I10	high-impact call reported not executed only by the actor itself, by a key of the host's own operator, or by the payee
+verdict: unresolved I10

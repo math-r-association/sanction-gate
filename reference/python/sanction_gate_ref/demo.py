@@ -34,7 +34,7 @@ def demo():
                 final = send(url, "execute", attempted, task)["result"]["task"]
                 observed = rpc(url, "GetTask", {"id": task})["result"]
                 expected = {"approved": (DONE, "admitted", "effect-committed"),
-                            "withdrawn": (AUTH, "open", "grant-withdrawn"),
+                            "withdrawn": (AUTH, "open", "sanction-withdrawn"),
                             "action-mismatch": (REJECTED, "refused", "action-mismatch-policy-denial")}[scenario]
                 for result in (final, observed):
                     meta = result["status"]["message"]["metadata"][GATE]

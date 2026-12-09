@@ -94,7 +94,7 @@ class ReferenceTests(unittest.TestCase):
         self.assertEqual(self.gate.effects(), [])
         parts = self.gate.get(task)["artifacts"][0]["parts"]
         self.assertEqual([p["data"]["basis"] for p in parts],
-                         ["synthetic-approval", "withdrawal-acknowledged", "grant-withdrawn"])
+                         ["synthetic-approval", "withdrawal-acknowledged", "sanction-withdrawn"])
 
     def test_each_effect_bearing_field_mismatch_blocks(self):
         for field, value in {"target": "other", "payload": "other", "tenant": "other",
@@ -167,7 +167,7 @@ class ReferenceTests(unittest.TestCase):
         # Deviation: the SDK fails the A2A task on any executor error, so the
         # same task cannot be retried. The failed effect transaction still rolls
         # back completely (no effect, no execution receipt, no consumption);
-        # the gate then voids the grant and records one fail-closed refusal.
+        # the gate then voids the sanction and records one fail-closed refusal.
         task, action = self.new()
         self.gate.approve_fixture(task)
         before = self.gate.get(task)["artifacts"][0]["parts"]
@@ -180,7 +180,7 @@ class ReferenceTests(unittest.TestCase):
         self.assertEqual(after[:len(before)], before)
         self.assertEqual([p["data"]["basis"] for p in after[len(before):]], ["authority-error-fail-closed"])
         with self.gate.transaction() as cx:
-            self.assertEqual(cx.execute("SELECT status FROM grants WHERE task=?", (task,)).fetchone()[0], "void")
+            self.assertEqual(cx.execute("SELECT status FROM sanctions WHERE task=?", (task,)).fetchone()[0], "void")
             cx.execute("DROP TRIGGER fail_effect")
         self.assertIn("error", send(self.url, "execute", action, task))
         retry, action = self.new()
@@ -188,14 +188,14 @@ class ReferenceTests(unittest.TestCase):
         self.assertEqual(send(self.url, "execute", action, retry)["result"]["task"]["status"]["state"], DONE)
         self.assertEqual(len(self.gate.effects()), 1)
 
-    def test_malformed_execute_voids_grant_in_step_with_sdk(self):
+    def test_malformed_execute_voids_sanction_in_step_with_sdk(self):
         task, action = self.new()
         self.gate.approve_fixture(task)
         self.assertIn("error", send(self.url, "execute", dict(action, payload=""), task))
         self.assertEqual(rpc(self.url, "GetTask", {"id": task})["result"]["status"]["state"], "TASK_STATE_FAILED")
         self.assertEqual(self.gate.get(task)["status"]["state"], "TASK_STATE_FAILED")
         with self.gate.transaction() as cx:
-            self.assertEqual(cx.execute("SELECT status FROM grants WHERE task=?", (task,)).fetchone()[0], "void")
+            self.assertEqual(cx.execute("SELECT status FROM sanctions WHERE task=?", (task,)).fetchone()[0], "void")
         with self.assertRaisesRegex(ValueError, "terminal_task"):
             self.gate.execute(task, action)
         self.assertEqual(self.gate.effects(), [])
@@ -272,7 +272,7 @@ class ReferenceTests(unittest.TestCase):
             self.assertEqual(bases, ["synthetic-approval", "effect-committed"])
             self.assertEqual(results["withdraw"], "terminal_task")
         else:
-            self.assertEqual(bases, ["synthetic-approval", "withdrawal-acknowledged", "grant-withdrawn"])
+            self.assertEqual(bases, ["synthetic-approval", "withdrawal-acknowledged", "sanction-withdrawn"])
             self.assertIsInstance(results["withdraw"], dict)
 
     def test_receipts_append_only_and_unknown_inputs_fail_closed(self):

@@ -1,0 +1,2 @@
+a2a:task-TEST-record-successor:attempt-2	preserved	-	continuity preserved
+verdict: preserved -

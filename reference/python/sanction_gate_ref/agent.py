@@ -1,7 +1,7 @@
 """Sanction Gate extension on the official A2A Python SDK (a2a-sdk 1.3.0).
 
 The SDK owns transport, task storage and lifecycle. The Gate owns authority:
-grants, one-use consumption, append-only receipts and the protected effect.
+sanctions, one-use consumption, append-only receipts and the protected effect.
 Approval and withdrawal exist only on the in-process operator fixture; no A2A
 message can grant, withdraw or reclassify authority.
 """
@@ -23,6 +23,7 @@ from a2a.types import (AgentCapabilities, AgentCard, AgentExtension, AgentInterf
                        TaskStatus)
 from a2a.utils.errors import ExtensionSupportRequiredError, InternalError, InvalidParamsError
 
+from .amep_statement import INVOCATION, InvalidInvocation
 from .gate import AUTH, DONE, EXT, FAILED, REJECTED, uid, valid_id
 
 STATES = {AUTH: TaskState.TASK_STATE_AUTH_REQUIRED,
@@ -91,9 +92,13 @@ class SanctionGateExecutor(AgentExecutor):
                 view = await asyncio.to_thread(self.gate.propose, action,
                                                context.context_id, context.task_id)
             elif operation == "execute" and context.current_task is not None:
-                view = await asyncio.to_thread(self.gate.execute, context.task_id, action)
+                metadata = MessageToDict(context.message).get("metadata", {})
+                view = await asyncio.to_thread(self.gate.execute, context.task_id, action,
+                                               metadata.get(INVOCATION), message_id=context.message.message_id)
             else:
                 raise InvalidParamsError(message="unsupported_operation")
+        except InvalidInvocation as error:
+            raise InvalidParamsError(message=str(error)) from None
         except ValueError as error:
             await self.fail_task(context, "invalid-request-fail-closed")
             raise InvalidParamsError(message=str(error)) from None
@@ -134,7 +139,9 @@ class SanctionGateExecutor(AgentExecutor):
                 parts.append(part)
             await updater.add_artifact(parts, artifact_id=receipts[0]["artifactId"],
                                        name="sanction-receipts", append=False, last_chunk=True)
-        await updater.update_status(STATES[status["state"]], message=message)
+        if view.get("metadata"):
+            message.metadata.update(view["metadata"])
+        await updater.update_status(STATES[status["state"]], message=message, metadata=view.get("metadata"))
 
     async def cancel(self, context, event_queue):
         raise InvalidParamsError(message="cancel_not_supported")

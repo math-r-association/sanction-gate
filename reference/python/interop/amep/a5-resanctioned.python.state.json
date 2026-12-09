@@ -1,0 +1,18 @@
+{
+ "spent": {
+  "m-TEST": 9,
+  "d-TEST:task-TEST-record": 9
+ },
+ "approvals_used": {
+  "s-TEST:task-TEST-record-successor": [
+   "a2a:task-TEST-record-successor:attempt-2",
+   "e1e7bb348fbdb0ee8426eebee23bbb5491d3e16ede00300903041693b72ab77a"
+  ]
+ },
+ "operations_done": {
+  "a2a:task-TEST-record:record-release": {
+   "invocation": "a2a:task-TEST-record-successor:attempt-2",
+   "digest": "1ec42261ef7f7088d7a3b37b5235d96fa966c6b98eeb2b6b623a38e1ba426ce5"
+  }
+ }
+}

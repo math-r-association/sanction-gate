@@ -1,19 +1,18 @@
 # Sanction Gate: reference implementation on a2a-sdk
 
-Status: experimental reference implementation, version 0.1.0.dev0. 16 tests pass on
-a2a-sdk 1.3.0 with Python 3.10 and 3.13.
-Licence: Apache License 2.0 (see LICENSE and NOTICE).
+This reference uses a2a-sdk 1.3.0. Run the original and signed-evidence tests with unittest discovery.
+The old reference v0 name `grant` means a steward sanction, not an AMEP agent grant.
+Licence: Apache License 2.0 (see LICENSE).
 
 This package implements the Sanction Gate A2A extension
 (`https://mathr.ch/ext/sanction-gate/v1`) on the official A2A Python SDK.
-It is a port of an earlier unpublished stdlib-only example that used a
+It is a port of the stdlib-only local example in `../a2a-example`, which used a
 hand-written subset of A2A JSON-RPC. The gate semantics are unchanged; transport,
 task storage and task lifecycle now belong to the SDK.
 
 ## Run
 
 ```
-cd reference/python
 python -m venv .venv
 .venv\Scripts\activate          # Windows; on Linux/macOS: source .venv/bin/activate
 pip install -e .
@@ -45,18 +44,18 @@ transaction. Receipts are append-only.
 
 | File | Role |
 | --- | --- |
-| `sanction_gate_ref/gate.py` | Authority: grants, receipts, protected resource. Transport-independent. |
+| `sanction_gate_ref/gate.py` | Authority: sanctions, receipts, protected resource. Transport-independent. |
 | `sanction_gate_ref/agent.py` | `AgentExecutor`, agent card, routes, extension echo middleware. |
 | `sanction_gate_ref/transport.py` | Loopback server and minimal JSON-RPC client for demo and tests. |
 | `sanction_gate_ref/demo.py` | Three scenarios end to end. |
 | `tests/test_reference.py` | 15 ported tests plus one new test. |
 
-## Differences from the earlier stdlib example
+## Differences from the stdlib example
 
 1. **Failed requests end the task.** The SDK moves a task to
    `TASK_STATE_FAILED` when the executor raises. A malformed execute request, or
    an authority error during execution, therefore ends the task. To stay in step,
-   the gate voids the task's grant and records one refusal receipt
+   the gate voids the task's sanction and records one refusal receipt
    (`invalid-request-fail-closed` or `authority-error-fail-closed`). The failed
    effect transaction still rolls back completely. A new proposal is needed.
    The stdlib example kept the task retryable.
@@ -82,3 +81,12 @@ conformance claim and implies no adoption by the A2A project.
 
 Specification: https://mathr.ch/spec/sanction-gate/v0.3 (CC BY 4.0).
 Extension binding: https://mathr.ch/ext/sanction-gate/v1 (Apache 2.0).
+
+
+## Signed AMEP interoperability fixtures
+
+New SQLite receipts carry a deterministic TEST Ed25519 signature. Older stored
+receipts retain their original bytes and signatures. Signed invocations identify
+a specific attempt and include the local sanction reference. See the
+[packets, keys and commands](interop/amep/README.md) for the AMEP projection,
+the resanctioned sequence and the expected gap for withdrawal.
