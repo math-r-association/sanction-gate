@@ -1,0 +1,178 @@
+{
+  "packets": {
+    "a1-checked-local": {
+      "outcome": "unresolved",
+      "invariant": "I7",
+      "blame": null,
+      "gaps": [
+        {
+          "need": "receipt",
+          "ref": "a2a:task-7c1e9a40:attempt-1"
+        }
+      ]
+    },
+    "a2-gate-not-executed": {
+      "outcome": "preserved",
+      "invariant": "-",
+      "blame": null,
+      "gaps": []
+    },
+    "a3-gate-is-actor": {
+      "outcome": "unresolved",
+      "invariant": "I10",
+      "blame": null,
+      "gaps": [
+        {
+          "need": "independent_observer",
+          "ref": "a2a:task-7c1e9a40:attempt-1"
+        }
+      ]
+    },
+    "a4-late-write": {
+      "outcome": "violated",
+      "invariant": "I11",
+      "blame": "server",
+      "gaps": []
+    },
+    "b1-outcome-unavailable": {
+      "outcome": "unresolved",
+      "invariant": "I7",
+      "blame": null,
+      "gaps": [
+        {
+          "need": "receipt",
+          "ref": "a2a:task-7c1e9a40:attempt-1"
+        }
+      ]
+    },
+    "b2-client-asserts": {
+      "outcome": "unresolved",
+      "invariant": "I10",
+      "blame": null,
+      "gaps": [
+        {
+          "need": "independent_observer",
+          "ref": "a2a:task-7c1e9a40:attempt-1"
+        }
+      ]
+    },
+    "c1-statement-reused": {
+      "outcome": "unresolved",
+      "invariant": "I7",
+      "blame": null,
+      "gaps": [
+        {
+          "need": "call_statement_binding",
+          "ref": "c-a2a:task-7c1e9a40:attempt-1"
+        }
+      ]
+    }
+  },
+  "sequences": {
+    "s1-not-executed-then-continued": [
+      {
+        "step": "attempt 1: grant withdrawn, the gate signs not_executed; the Task stays open",
+        "outcome": "preserved",
+        "invariant": "-",
+        "blame": null,
+        "gaps": [],
+        "state_after": {
+          "held": {},
+          "done": {}
+        }
+      },
+      {
+        "step": "attempt 2: the Task resumes under a fresh grant and the gate executes it",
+        "outcome": "preserved",
+        "invariant": "-",
+        "blame": null,
+        "gaps": [],
+        "state_after": {
+          "held": {},
+          "done": {
+            "a2a:task-7c1e9a40:release-record": "a2a:task-7c1e9a40:attempt-2"
+          }
+        }
+      },
+      {
+        "step": "attempt 3: the same operation executes again",
+        "outcome": "violated",
+        "invariant": "I2",
+        "blame": "agent",
+        "gaps": [],
+        "state_after": {
+          "held": {},
+          "done": {
+            "a2a:task-7c1e9a40:release-record": "a2a:task-7c1e9a40:attempt-2"
+          }
+        }
+      }
+    ],
+    "s2-unknown-then-continued": [
+      {
+        "step": "attempt 1: grant withdrawn, nothing signed by the executing side (case A as given, or B)",
+        "outcome": "unresolved",
+        "invariant": "I7",
+        "blame": null,
+        "gaps": [
+          {
+            "need": "receipt",
+            "ref": "a2a:task-7c1e9a40:attempt-1"
+          }
+        ],
+        "state_after": {
+          "held": {
+            "a2a:task-7c1e9a40:release-record": "a2a:task-7c1e9a40:attempt-1"
+          },
+          "done": {}
+        }
+      },
+      {
+        "step": "attempt 2: the Task resumes under a fresh grant and the gate executes it",
+        "outcome": "unresolved",
+        "invariant": "I7",
+        "blame": null,
+        "gaps": [
+          {
+            "need": "held_outcome",
+            "ref": "a2a:task-7c1e9a40:attempt-1"
+          }
+        ],
+        "state_after": {
+          "held": {
+            "a2a:task-7c1e9a40:release-record": "a2a:task-7c1e9a40:attempt-1"
+          },
+          "done": {
+            "a2a:task-7c1e9a40:release-record": "a2a:task-7c1e9a40:attempt-2"
+          }
+        }
+      },
+      {
+        "step": "later: the gate's per-attempt statement for attempt 1 arrives",
+        "outcome": "preserved",
+        "invariant": "-",
+        "blame": null,
+        "gaps": [],
+        "state_after": {
+          "held": {},
+          "done": {
+            "a2a:task-7c1e9a40:release-record": "a2a:task-7c1e9a40:attempt-2"
+          }
+        }
+      },
+      {
+        "step": "attempt 2 presented again, now that attempt 1 is shown not executed",
+        "outcome": "preserved",
+        "invariant": "-",
+        "blame": null,
+        "gaps": [],
+        "state_after": {
+          "held": {},
+          "done": {
+            "a2a:task-7c1e9a40:release-record": "a2a:task-7c1e9a40:attempt-2"
+          }
+        }
+      }
+    ]
+  }
+}

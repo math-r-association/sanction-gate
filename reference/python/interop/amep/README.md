@@ -37,3 +37,7 @@ node /path/to/amep/packages/js/bin/amep-protocol.mjs verify interop/amep/a2-with
 ```
 
 The old `run-evidence.json`, where present, is historical. These fixtures are local, synthetic and scoped to the single SQLite write controlled by the gate.
+
+## Recomputation of AMEP's own vectors
+
+[`recompute/`](recompute/) holds a separate evaluator that recomputes AMEP's `interop/a2a-open-task` fixtures at the same pinned revision and compares the result with both reference projections: 28 row comparisons, 0 differences.
