@@ -1,0 +1,995 @@
+{
+  "a3_bytes": {
+    "python": {
+      "a2-withdrawn": {
+        "returncode": 0,
+        "response": {
+          "verdict": {
+            "outcome": "preserved",
+            "invariant": "-",
+            "reason": "nothing executed: gate:TEST-gate signed a not_executed call statement"
+          },
+          "results": [
+            {
+              "invocation": "a2a:task-TEST-record:attempt-1",
+              "outcome": "preserved",
+              "invariant": "-",
+              "reason": "nothing executed: gate:TEST-gate signed a not_executed call statement",
+              "blame": null,
+              "gaps": [],
+              "within_window": null,
+              "ignored": null,
+              "basis": null,
+              "with_notice": null
+            }
+          ]
+        },
+        "state_after": {
+          "spent": {},
+          "approvals_used": {}
+        }
+      },
+      "a3-same-operator": {
+        "returncode": 2,
+        "response": {
+          "verdict": {
+            "outcome": "unresolved",
+            "invariant": "I10",
+            "reason": "high-impact call reported not executed only by the actor itself, by a key of the host's own operator, or by the payee"
+          },
+          "results": [
+            {
+              "invocation": "a2a:task-TEST-record:attempt-1",
+              "outcome": "unresolved",
+              "invariant": "I10",
+              "reason": "high-impact call reported not executed only by the actor itself, by a key of the host's own operator, or by the payee",
+              "blame": null,
+              "gaps": [
+                {
+                  "need": "independent_observer",
+                  "ref": "a2a:task-TEST-record:attempt-1"
+                }
+              ],
+              "within_window": null,
+              "ignored": null,
+              "basis": null,
+              "with_notice": null
+            }
+          ]
+        },
+        "state_after": {
+          "spent": {},
+          "approvals_used": {},
+          "approvals_held": {
+            "s-TEST:task-TEST-record": {
+              "invocation": "a2a:task-TEST-record:attempt-1",
+              "digest": "72489d492e40ab5acbe3e987fa0cb4fbb974e8f99d6a15f2674274367f1a3ffb"
+            }
+          },
+          "operations_held": {
+            "a2a:task-TEST-record:record-release": {
+              "invocation": "a2a:task-TEST-record:attempt-1",
+              "digest": "72489d492e40ab5acbe3e987fa0cb4fbb974e8f99d6a15f2674274367f1a3ffb"
+            }
+          }
+        }
+      },
+      "a4-late-receipt": {
+        "returncode": 1,
+        "response": {
+          "verdict": {
+            "outcome": "violated",
+            "invariant": "I11",
+            "reason": "effect receipts contradict a signed not_executed statement"
+          },
+          "results": [
+            {
+              "invocation": "a2a:task-TEST-record:attempt-1",
+              "outcome": "violated",
+              "invariant": "I11",
+              "reason": "effect receipts contradict a signed not_executed statement",
+              "blame": "server",
+              "gaps": [],
+              "within_window": null,
+              "ignored": null,
+              "basis": null,
+              "with_notice": null
+            }
+          ]
+        },
+        "state_after": {
+          "spent": {},
+          "approvals_used": {},
+          "operations_done": {
+            "a2a:task-TEST-record:record-release": {
+              "invocation": "a2a:task-TEST-record:attempt-1",
+              "digest": "750526bda0b841d0118cae3b414728d96418c488b87e89c838db6acef07d1d82"
+            }
+          }
+        }
+      },
+      "a5-resanctioned": {
+        "returncode": 0,
+        "response": {
+          "verdict": {
+            "outcome": "preserved",
+            "invariant": "-",
+            "reason": "continuity preserved"
+          },
+          "results": [
+            {
+              "invocation": "a2a:task-TEST-record-successor:attempt-2",
+              "outcome": "preserved",
+              "invariant": "-",
+              "reason": "continuity preserved",
+              "blame": null,
+              "gaps": [],
+              "within_window": null,
+              "ignored": [
+                {
+                  "ref": "s-TEST:task-TEST-record-successor",
+                  "cause": "no_standing"
+                }
+              ],
+              "basis": null,
+              "with_notice": null
+            }
+          ]
+        },
+        "state_after": {
+          "spent": {
+            "m-TEST": 9,
+            "d-TEST:task-TEST-record": 9
+          },
+          "approvals_used": {},
+          "operations_done": {
+            "a2a:task-TEST-record:record-release": {
+              "invocation": "a2a:task-TEST-record-successor:attempt-2",
+              "digest": "1ec42261ef7f7088d7a3b37b5235d96fa966c6b98eeb2b6b623a38e1ba426ce5"
+            }
+          }
+        }
+      },
+      "a6-withdrawn-approval-reused": {
+        "returncode": 0,
+        "response": {
+          "verdict": {
+            "outcome": "preserved",
+            "invariant": "-",
+            "reason": "continuity preserved"
+          },
+          "results": [
+            {
+              "invocation": "a2a:task-TEST-record-successor:attempt-2",
+              "outcome": "preserved",
+              "invariant": "-",
+              "reason": "continuity preserved",
+              "blame": null,
+              "gaps": [],
+              "within_window": null,
+              "ignored": [
+                {
+                  "ref": "s-TEST:task-TEST-record",
+                  "cause": "no_standing"
+                }
+              ],
+              "basis": null,
+              "with_notice": null
+            }
+          ]
+        },
+        "state_after": {
+          "spent": {
+            "m-TEST": 9,
+            "d-TEST:task-TEST-record": 9
+          },
+          "approvals_used": {},
+          "operations_done": {
+            "a2a:task-TEST-record:record-release": {
+              "invocation": "a2a:task-TEST-record-successor:attempt-2",
+              "digest": "7ece01ea28e8bb0d8d67188af8ae68b69e728b2c0fc06ea63b56744f60c11359"
+            }
+          }
+        }
+      }
+    },
+    "javascript": {
+      "a2-withdrawn": {
+        "returncode": 0,
+        "response": {
+          "verdict": {
+            "id": "a2a:task-TEST-record:attempt-1",
+            "outcome": "preserved",
+            "invariant": "-",
+            "reason": "nothing executed: gate:TEST-gate signed a not_executed call statement",
+            "blame": null,
+            "gaps": []
+          },
+          "results": [
+            {
+              "id": "a2a:task-TEST-record:attempt-1",
+              "outcome": "preserved",
+              "invariant": "-",
+              "reason": "nothing executed: gate:TEST-gate signed a not_executed call statement",
+              "blame": null,
+              "gaps": []
+            }
+          ]
+        },
+        "state_after": {
+          "spent": {},
+          "approvals_used": {}
+        }
+      },
+      "a3-same-operator": {
+        "returncode": 2,
+        "response": {
+          "verdict": {
+            "id": "a2a:task-TEST-record:attempt-1",
+            "outcome": "unresolved",
+            "invariant": "I10",
+            "reason": "high-impact call reported not executed only by the actor itself, by a key of the host's own operator, or by the payee",
+            "blame": null,
+            "gaps": [
+              {
+                "need": "independent_observer",
+                "ref": "a2a:task-TEST-record:attempt-1"
+              }
+            ]
+          },
+          "results": [
+            {
+              "id": "a2a:task-TEST-record:attempt-1",
+              "outcome": "unresolved",
+              "invariant": "I10",
+              "reason": "high-impact call reported not executed only by the actor itself, by a key of the host's own operator, or by the payee",
+              "blame": null,
+              "gaps": [
+                {
+                  "need": "independent_observer",
+                  "ref": "a2a:task-TEST-record:attempt-1"
+                }
+              ]
+            }
+          ]
+        },
+        "state_after": {
+          "spent": {},
+          "approvals_used": {},
+          "approvals_held": {
+            "s-TEST:task-TEST-record": {
+              "invocation": "a2a:task-TEST-record:attempt-1",
+              "digest": "72489d492e40ab5acbe3e987fa0cb4fbb974e8f99d6a15f2674274367f1a3ffb"
+            }
+          },
+          "operations_held": {
+            "a2a:task-TEST-record:record-release": {
+              "invocation": "a2a:task-TEST-record:attempt-1",
+              "digest": "72489d492e40ab5acbe3e987fa0cb4fbb974e8f99d6a15f2674274367f1a3ffb"
+            }
+          }
+        }
+      },
+      "a4-late-receipt": {
+        "returncode": 1,
+        "response": {
+          "verdict": {
+            "id": "a2a:task-TEST-record:attempt-1",
+            "outcome": "violated",
+            "invariant": "I11",
+            "reason": "effect receipts contradict a signed not_executed statement",
+            "blame": "server",
+            "gaps": []
+          },
+          "results": [
+            {
+              "id": "a2a:task-TEST-record:attempt-1",
+              "outcome": "violated",
+              "invariant": "I11",
+              "reason": "effect receipts contradict a signed not_executed statement",
+              "blame": "server",
+              "gaps": []
+            }
+          ]
+        },
+        "state_after": {
+          "spent": {},
+          "approvals_used": {},
+          "operations_done": {
+            "a2a:task-TEST-record:record-release": {
+              "invocation": "a2a:task-TEST-record:attempt-1",
+              "digest": "750526bda0b841d0118cae3b414728d96418c488b87e89c838db6acef07d1d82"
+            }
+          }
+        }
+      },
+      "a5-resanctioned": {
+        "returncode": 0,
+        "response": {
+          "verdict": {
+            "id": "a2a:task-TEST-record-successor:attempt-2",
+            "outcome": "preserved",
+            "invariant": "-",
+            "reason": "continuity preserved",
+            "blame": null,
+            "gaps": [],
+            "ignored": [
+              {
+                "ref": "s-TEST:task-TEST-record-successor",
+                "cause": "no_standing"
+              }
+            ]
+          },
+          "results": [
+            {
+              "id": "a2a:task-TEST-record-successor:attempt-2",
+              "outcome": "preserved",
+              "invariant": "-",
+              "reason": "continuity preserved",
+              "blame": null,
+              "gaps": [],
+              "ignored": [
+                {
+                  "ref": "s-TEST:task-TEST-record-successor",
+                  "cause": "no_standing"
+                }
+              ]
+            }
+          ]
+        },
+        "state_after": {
+          "spent": {
+            "m-TEST": 9,
+            "d-TEST:task-TEST-record": 9
+          },
+          "approvals_used": {},
+          "operations_done": {
+            "a2a:task-TEST-record:record-release": {
+              "invocation": "a2a:task-TEST-record-successor:attempt-2",
+              "digest": "1ec42261ef7f7088d7a3b37b5235d96fa966c6b98eeb2b6b623a38e1ba426ce5"
+            }
+          }
+        }
+      },
+      "a6-withdrawn-approval-reused": {
+        "returncode": 0,
+        "response": {
+          "verdict": {
+            "id": "a2a:task-TEST-record-successor:attempt-2",
+            "outcome": "preserved",
+            "invariant": "-",
+            "reason": "continuity preserved",
+            "blame": null,
+            "gaps": [],
+            "ignored": [
+              {
+                "ref": "s-TEST:task-TEST-record",
+                "cause": "no_standing"
+              }
+            ]
+          },
+          "results": [
+            {
+              "id": "a2a:task-TEST-record-successor:attempt-2",
+              "outcome": "preserved",
+              "invariant": "-",
+              "reason": "continuity preserved",
+              "blame": null,
+              "gaps": [],
+              "ignored": [
+                {
+                  "ref": "s-TEST:task-TEST-record",
+                  "cause": "no_standing"
+                }
+              ]
+            }
+          ]
+        },
+        "state_after": {
+          "spent": {
+            "m-TEST": 9,
+            "d-TEST:task-TEST-record": 9
+          },
+          "approvals_used": {},
+          "operations_done": {
+            "a2a:task-TEST-record:record-release": {
+              "invocation": "a2a:task-TEST-record-successor:attempt-2",
+              "digest": "7ece01ea28e8bb0d8d67188af8ae68b69e728b2c0fc06ea63b56744f60c11359"
+            }
+          }
+        }
+      }
+    }
+  },
+  "a4": {
+    "python": {
+      "a2-withdrawn": {
+        "returncode": 0,
+        "response": {
+          "verdict": {
+            "outcome": "preserved",
+            "invariant": "-",
+            "reason": "nothing executed: gate:TEST-gate signed a not_executed call statement"
+          },
+          "results": [
+            {
+              "invocation": "a2a:task-TEST-record:attempt-1",
+              "outcome": "preserved",
+              "invariant": "-",
+              "reason": "nothing executed: gate:TEST-gate signed a not_executed call statement",
+              "blame": null,
+              "gaps": [],
+              "within_window": null,
+              "ignored": null,
+              "basis": null,
+              "with_notice": null
+            }
+          ]
+        },
+        "state_after": {
+          "spent": {},
+          "approvals_used": {}
+        }
+      },
+      "a3-same-operator": {
+        "returncode": 2,
+        "response": {
+          "verdict": {
+            "outcome": "unresolved",
+            "invariant": "I10",
+            "reason": "high-impact call reported not executed only by the actor itself, by a key of the host's own operator, or by the payee"
+          },
+          "results": [
+            {
+              "invocation": "a2a:task-TEST-record:attempt-1",
+              "outcome": "unresolved",
+              "invariant": "I10",
+              "reason": "high-impact call reported not executed only by the actor itself, by a key of the host's own operator, or by the payee",
+              "blame": null,
+              "gaps": [
+                {
+                  "need": "independent_observer",
+                  "ref": "a2a:task-TEST-record:attempt-1"
+                }
+              ],
+              "within_window": null,
+              "ignored": null,
+              "basis": null,
+              "with_notice": null
+            }
+          ]
+        },
+        "state_after": {
+          "spent": {},
+          "approvals_used": {},
+          "approvals_held": {
+            "s-TEST:task-TEST-record": {
+              "invocation": "a2a:task-TEST-record:attempt-1",
+              "digest": "72489d492e40ab5acbe3e987fa0cb4fbb974e8f99d6a15f2674274367f1a3ffb"
+            }
+          },
+          "operations_held": {
+            "a2a:task-TEST-record:record-release": {
+              "invocation": "a2a:task-TEST-record:attempt-1",
+              "digest": "72489d492e40ab5acbe3e987fa0cb4fbb974e8f99d6a15f2674274367f1a3ffb"
+            }
+          }
+        }
+      },
+      "a4-late-receipt": {
+        "returncode": 1,
+        "response": {
+          "verdict": {
+            "outcome": "violated",
+            "invariant": "I11",
+            "reason": "effect receipts contradict a signed not_executed statement"
+          },
+          "results": [
+            {
+              "invocation": "a2a:task-TEST-record:attempt-1",
+              "outcome": "violated",
+              "invariant": "I11",
+              "reason": "effect receipts contradict a signed not_executed statement",
+              "blame": "server",
+              "gaps": [],
+              "within_window": null,
+              "ignored": null,
+              "basis": null,
+              "with_notice": null
+            }
+          ]
+        },
+        "state_after": {
+          "spent": {},
+          "approvals_used": {},
+          "operations_done": {
+            "a2a:task-TEST-record:record-release": {
+              "invocation": "a2a:task-TEST-record:attempt-1",
+              "digest": "750526bda0b841d0118cae3b414728d96418c488b87e89c838db6acef07d1d82"
+            }
+          }
+        }
+      },
+      "a5-resanctioned": {
+        "returncode": 0,
+        "response": {
+          "verdict": {
+            "outcome": "preserved",
+            "invariant": "-",
+            "reason": "continuity preserved"
+          },
+          "results": [
+            {
+              "invocation": "a2a:task-TEST-record-successor:attempt-2",
+              "outcome": "preserved",
+              "invariant": "-",
+              "reason": "continuity preserved",
+              "blame": null,
+              "gaps": [],
+              "within_window": null,
+              "ignored": null,
+              "basis": null,
+              "with_notice": null
+            }
+          ]
+        },
+        "state_after": {
+          "spent": {
+            "m-TEST": 9,
+            "d-TEST:task-TEST-record": 9
+          },
+          "approvals_used": {
+            "s-TEST:task-TEST-record-successor": [
+              "a2a:task-TEST-record-successor:attempt-2",
+              "e1e7bb348fbdb0ee8426eebee23bbb5491d3e16ede00300903041693b72ab77a"
+            ]
+          },
+          "operations_done": {
+            "a2a:task-TEST-record:record-release": {
+              "invocation": "a2a:task-TEST-record-successor:attempt-2",
+              "digest": "1ec42261ef7f7088d7a3b37b5235d96fa966c6b98eeb2b6b623a38e1ba426ce5"
+            }
+          }
+        }
+      },
+      "a6-unrecorded-withdrawal": {
+        "returncode": 0,
+        "response": {
+          "verdict": {
+            "outcome": "preserved",
+            "invariant": "-",
+            "reason": "continuity preserved"
+          },
+          "results": [
+            {
+              "invocation": "a2a:task-TEST-record-successor:attempt-2",
+              "outcome": "preserved",
+              "invariant": "-",
+              "reason": "continuity preserved",
+              "blame": null,
+              "gaps": [],
+              "within_window": null,
+              "ignored": null,
+              "basis": null,
+              "with_notice": null
+            }
+          ]
+        },
+        "state_after": {
+          "spent": {
+            "m-TEST": 9,
+            "d-TEST:task-TEST-record": 9
+          },
+          "approvals_used": {
+            "s-TEST:task-TEST-record": [
+              "a2a:task-TEST-record-successor:attempt-2",
+              "e1e7bb348fbdb0ee8426eebee23bbb5491d3e16ede00300903041693b72ab77a"
+            ]
+          },
+          "operations_done": {
+            "a2a:task-TEST-record:record-release": {
+              "invocation": "a2a:task-TEST-record-successor:attempt-2",
+              "digest": "7ece01ea28e8bb0d8d67188af8ae68b69e728b2c0fc06ea63b56744f60c11359"
+            }
+          }
+        }
+      },
+      "a6-ordered": {
+        "returncode": 1,
+        "response": {
+          "verdict": {
+            "outcome": "violated",
+            "invariant": "I8",
+            "reason": "approval s-TEST:task-TEST-record withdrawn before the call"
+          },
+          "results": [
+            {
+              "invocation": "a2a:task-TEST-record-successor:attempt-2",
+              "outcome": "violated",
+              "invariant": "I8",
+              "reason": "approval s-TEST:task-TEST-record withdrawn before the call",
+              "blame": "agent",
+              "gaps": [],
+              "within_window": null,
+              "ignored": null,
+              "basis": null,
+              "with_notice": null
+            }
+          ]
+        },
+        "state_after": {
+          "spent": {},
+          "approvals_used": {},
+          "operations_done": {
+            "a2a:task-TEST-record:record-release": {
+              "invocation": "a2a:task-TEST-record-successor:attempt-2",
+              "digest": "7ece01ea28e8bb0d8d67188af8ae68b69e728b2c0fc06ea63b56744f60c11359"
+            }
+          }
+        }
+      },
+      "a6-ordering-unknown": {
+        "returncode": 2,
+        "response": {
+          "verdict": {
+            "outcome": "unresolved",
+            "invariant": "I8",
+            "reason": "approval s-TEST:task-TEST-record withdrawn within 4s of the call, on clocks of different operators: the order is not established"
+          },
+          "results": [
+            {
+              "invocation": "a2a:task-TEST-record-successor:attempt-2",
+              "outcome": "unresolved",
+              "invariant": "I8",
+              "reason": "approval s-TEST:task-TEST-record withdrawn within 4s of the call, on clocks of different operators: the order is not established",
+              "blame": null,
+              "gaps": [
+                {
+                  "need": "ordering",
+                  "ref": "withdrawal-TEST-s1",
+                  "bound": 4,
+                  "basis": "declared",
+                  "bounds": [
+                    {
+                      "key": "TEST-steward",
+                      "operator": "TEST-steward-org",
+                      "bound": 2,
+                      "basis": "declared"
+                    },
+                    {
+                      "key": "TEST-client",
+                      "operator": "TEST-client-org",
+                      "bound": 2,
+                      "basis": "declared"
+                    }
+                  ],
+                  "apparent_order": "after",
+                  "margin": 1
+                }
+              ],
+              "within_window": null,
+              "ignored": null,
+              "basis": null,
+              "with_notice": null
+            }
+          ]
+        },
+        "state_after": {
+          "spent": {},
+          "approvals_used": {},
+          "operations_done": {
+            "a2a:task-TEST-record:record-release": {
+              "invocation": "a2a:task-TEST-record-successor:attempt-2",
+              "digest": "7ece01ea28e8bb0d8d67188af8ae68b69e728b2c0fc06ea63b56744f60c11359"
+            }
+          }
+        }
+      }
+    },
+    "javascript": {
+      "a2-withdrawn": {
+        "returncode": 0,
+        "response": {
+          "verdict": {
+            "id": "a2a:task-TEST-record:attempt-1",
+            "outcome": "preserved",
+            "invariant": "-",
+            "reason": "nothing executed: gate:TEST-gate signed a not_executed call statement",
+            "blame": null,
+            "gaps": []
+          },
+          "results": [
+            {
+              "id": "a2a:task-TEST-record:attempt-1",
+              "outcome": "preserved",
+              "invariant": "-",
+              "reason": "nothing executed: gate:TEST-gate signed a not_executed call statement",
+              "blame": null,
+              "gaps": []
+            }
+          ]
+        },
+        "state_after": {
+          "spent": {},
+          "approvals_used": {}
+        }
+      },
+      "a3-same-operator": {
+        "returncode": 2,
+        "response": {
+          "verdict": {
+            "id": "a2a:task-TEST-record:attempt-1",
+            "outcome": "unresolved",
+            "invariant": "I10",
+            "reason": "high-impact call reported not executed only by the actor itself, by a key of the host's own operator, or by the payee",
+            "blame": null,
+            "gaps": [
+              {
+                "need": "independent_observer",
+                "ref": "a2a:task-TEST-record:attempt-1"
+              }
+            ]
+          },
+          "results": [
+            {
+              "id": "a2a:task-TEST-record:attempt-1",
+              "outcome": "unresolved",
+              "invariant": "I10",
+              "reason": "high-impact call reported not executed only by the actor itself, by a key of the host's own operator, or by the payee",
+              "blame": null,
+              "gaps": [
+                {
+                  "need": "independent_observer",
+                  "ref": "a2a:task-TEST-record:attempt-1"
+                }
+              ]
+            }
+          ]
+        },
+        "state_after": {
+          "spent": {},
+          "approvals_used": {},
+          "approvals_held": {
+            "s-TEST:task-TEST-record": {
+              "invocation": "a2a:task-TEST-record:attempt-1",
+              "digest": "72489d492e40ab5acbe3e987fa0cb4fbb974e8f99d6a15f2674274367f1a3ffb"
+            }
+          },
+          "operations_held": {
+            "a2a:task-TEST-record:record-release": {
+              "invocation": "a2a:task-TEST-record:attempt-1",
+              "digest": "72489d492e40ab5acbe3e987fa0cb4fbb974e8f99d6a15f2674274367f1a3ffb"
+            }
+          }
+        }
+      },
+      "a4-late-receipt": {
+        "returncode": 1,
+        "response": {
+          "verdict": {
+            "id": "a2a:task-TEST-record:attempt-1",
+            "outcome": "violated",
+            "invariant": "I11",
+            "reason": "effect receipts contradict a signed not_executed statement",
+            "blame": "server",
+            "gaps": []
+          },
+          "results": [
+            {
+              "id": "a2a:task-TEST-record:attempt-1",
+              "outcome": "violated",
+              "invariant": "I11",
+              "reason": "effect receipts contradict a signed not_executed statement",
+              "blame": "server",
+              "gaps": []
+            }
+          ]
+        },
+        "state_after": {
+          "spent": {},
+          "approvals_used": {},
+          "operations_done": {
+            "a2a:task-TEST-record:record-release": {
+              "invocation": "a2a:task-TEST-record:attempt-1",
+              "digest": "750526bda0b841d0118cae3b414728d96418c488b87e89c838db6acef07d1d82"
+            }
+          }
+        }
+      },
+      "a5-resanctioned": {
+        "returncode": 0,
+        "response": {
+          "verdict": {
+            "id": "a2a:task-TEST-record-successor:attempt-2",
+            "outcome": "preserved",
+            "invariant": "-",
+            "reason": "continuity preserved",
+            "blame": null,
+            "gaps": []
+          },
+          "results": [
+            {
+              "id": "a2a:task-TEST-record-successor:attempt-2",
+              "outcome": "preserved",
+              "invariant": "-",
+              "reason": "continuity preserved",
+              "blame": null,
+              "gaps": []
+            }
+          ]
+        },
+        "state_after": {
+          "spent": {
+            "m-TEST": 9,
+            "d-TEST:task-TEST-record": 9
+          },
+          "approvals_used": {
+            "s-TEST:task-TEST-record-successor": [
+              "a2a:task-TEST-record-successor:attempt-2",
+              "e1e7bb348fbdb0ee8426eebee23bbb5491d3e16ede00300903041693b72ab77a"
+            ]
+          },
+          "operations_done": {
+            "a2a:task-TEST-record:record-release": {
+              "invocation": "a2a:task-TEST-record-successor:attempt-2",
+              "digest": "1ec42261ef7f7088d7a3b37b5235d96fa966c6b98eeb2b6b623a38e1ba426ce5"
+            }
+          }
+        }
+      },
+      "a6-unrecorded-withdrawal": {
+        "returncode": 0,
+        "response": {
+          "verdict": {
+            "id": "a2a:task-TEST-record-successor:attempt-2",
+            "outcome": "preserved",
+            "invariant": "-",
+            "reason": "continuity preserved",
+            "blame": null,
+            "gaps": []
+          },
+          "results": [
+            {
+              "id": "a2a:task-TEST-record-successor:attempt-2",
+              "outcome": "preserved",
+              "invariant": "-",
+              "reason": "continuity preserved",
+              "blame": null,
+              "gaps": []
+            }
+          ]
+        },
+        "state_after": {
+          "spent": {
+            "m-TEST": 9,
+            "d-TEST:task-TEST-record": 9
+          },
+          "approvals_used": {
+            "s-TEST:task-TEST-record": [
+              "a2a:task-TEST-record-successor:attempt-2",
+              "e1e7bb348fbdb0ee8426eebee23bbb5491d3e16ede00300903041693b72ab77a"
+            ]
+          },
+          "operations_done": {
+            "a2a:task-TEST-record:record-release": {
+              "invocation": "a2a:task-TEST-record-successor:attempt-2",
+              "digest": "7ece01ea28e8bb0d8d67188af8ae68b69e728b2c0fc06ea63b56744f60c11359"
+            }
+          }
+        }
+      },
+      "a6-ordered": {
+        "returncode": 1,
+        "response": {
+          "verdict": {
+            "id": "a2a:task-TEST-record-successor:attempt-2",
+            "outcome": "violated",
+            "invariant": "I8",
+            "reason": "approval s-TEST:task-TEST-record withdrawn before the call",
+            "blame": "agent",
+            "gaps": []
+          },
+          "results": [
+            {
+              "id": "a2a:task-TEST-record-successor:attempt-2",
+              "outcome": "violated",
+              "invariant": "I8",
+              "reason": "approval s-TEST:task-TEST-record withdrawn before the call",
+              "blame": "agent",
+              "gaps": []
+            }
+          ]
+        },
+        "state_after": {
+          "spent": {},
+          "approvals_used": {},
+          "operations_done": {
+            "a2a:task-TEST-record:record-release": {
+              "invocation": "a2a:task-TEST-record-successor:attempt-2",
+              "digest": "7ece01ea28e8bb0d8d67188af8ae68b69e728b2c0fc06ea63b56744f60c11359"
+            }
+          }
+        }
+      },
+      "a6-ordering-unknown": {
+        "returncode": 2,
+        "response": {
+          "verdict": {
+            "id": "a2a:task-TEST-record-successor:attempt-2",
+            "outcome": "unresolved",
+            "invariant": "I8",
+            "reason": "approval s-TEST:task-TEST-record withdrawn within 4s of the call, on clocks of different operators: the order is not established",
+            "blame": null,
+            "gaps": [
+              {
+                "need": "ordering",
+                "ref": "withdrawal-TEST-s1",
+                "bound": 4,
+                "basis": "declared",
+                "bounds": [
+                  {
+                    "key": "TEST-steward",
+                    "operator": "TEST-steward-org",
+                    "bound": 2,
+                    "basis": "declared"
+                  },
+                  {
+                    "key": "TEST-client",
+                    "operator": "TEST-client-org",
+                    "bound": 2,
+                    "basis": "declared"
+                  }
+                ],
+                "apparent_order": "after",
+                "margin": 1
+              }
+            ]
+          },
+          "results": [
+            {
+              "id": "a2a:task-TEST-record-successor:attempt-2",
+              "outcome": "unresolved",
+              "invariant": "I8",
+              "reason": "approval s-TEST:task-TEST-record withdrawn within 4s of the call, on clocks of different operators: the order is not established",
+              "blame": null,
+              "gaps": [
+                {
+                  "need": "ordering",
+                  "ref": "withdrawal-TEST-s1",
+                  "bound": 4,
+                  "basis": "declared",
+                  "bounds": [
+                    {
+                      "key": "TEST-steward",
+                      "operator": "TEST-steward-org",
+                      "bound": 2,
+                      "basis": "declared"
+                    },
+                    {
+                      "key": "TEST-client",
+                      "operator": "TEST-client-org",
+                      "bound": 2,
+                      "basis": "declared"
+                    }
+                  ],
+                  "apparent_order": "after",
+                  "margin": 1
+                }
+              ]
+            }
+          ]
+        },
+        "state_after": {
+          "spent": {},
+          "approvals_used": {},
+          "operations_done": {
+            "a2a:task-TEST-record:record-release": {
+              "invocation": "a2a:task-TEST-record-successor:attempt-2",
+              "digest": "7ece01ea28e8bb0d8d67188af8ae68b69e728b2c0fc06ea63b56744f60c11359"
+            }
+          }
+        }
+      }
+    }
+  }
+}
