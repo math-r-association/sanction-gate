@@ -12,6 +12,8 @@ This repository distributes the documents published at [mathr.ch](https://mathr.
 | [A2A extension binding](a2a-ext/v1.md) | v0.1-experimental; extension URI ends in `/v1` | [Apache 2.0](a2a-ext/LICENSE-APACHE-2.0.txt), [NOTICE](a2a-ext/NOTICE) |
 | [Reference implementation (Python, a2a-sdk)](reference/python/README.md) | 0.1.0.dev0 - experimental, synthetic operator fixture | [Apache 2.0](reference/python/LICENSE), [NOTICE](reference/python/NOTICE) |
 
+**Errata (11 December 2026):** [corrections and position note to v0.3](spec/ERRATA-v0.3.md). The published v0.3 is unchanged.
+
 **A2A extension proposal:** open for maintainer review — [a2aproject/A2A#2250](https://github.com/a2aproject/A2A/issues/2250).
 
 The standalone specification is a research specification and protocol candidate, not a production standard. The A2A binding is an unofficial, experimental proposal, not endorsed by the A2A project or the Linux Foundation. The reference implementation in `reference/python/` is an experimental, synthetic fixture: it demonstrates the extension's behaviour on the official A2A Python SDK and makes no conformance or human-identity claim.
