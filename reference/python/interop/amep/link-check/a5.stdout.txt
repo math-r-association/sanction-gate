@@ -1,0 +1,14 @@
+SG issuance: TEST-gate Ed25519=ok whole-JCS sha256=9d68cc9c3b9e70055755994493813318f2e3224a8aaca588327cdb62941ed37c admitted synthetic-approval s-TEST:task-TEST-record
+SG withdrawal: TEST-gate Ed25519=ok whole-JCS sha256=da53e11b71e8fceea7d000e1dab01d29a6e23c4eb6c75c74a3f34199c20f9de5 open withdrawal-acknowledged s-TEST:task-TEST-record
+SG reissuance: TEST-gate Ed25519=ok whole-JCS sha256=39d28a220a1470bc94c936d4f8633dd50a66c60173fb56fbe83f695d9d1aee18 admitted synthetic-approval s-TEST:task-TEST-record-successor
+ok native_matching: contradicted | the receipt is not an open withdrawal
+ok native_one_byte: contradicted | digest of the receipt differs from the signed reference
+ok native_uri_unavailable: unresolved | withdrawal receipt not available
+ok native_no_reference: absent | no reference: AMEP's native result stands unchanged
+ok native_issuance_missing: contradicted | the receipt is not an open withdrawal
+ok native_reissuance_as_withdrawal: contradicted | the receipt is not an open withdrawal
+ok control_compatible_schema: verified | digest, identity and signature all bind
+ok control_signature_not_checked: unresolved | Sanction Gate signature not checked
+ok control_issuance_signature_invalid: verified | digest, identity and signature all bind
+9/9 A5 cases matched the preregistered PR behaviour
+The TEST AMEP revocation envelope signatures verified; no AMEP core verdict was run.

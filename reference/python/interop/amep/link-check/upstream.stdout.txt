@@ -1,0 +1,15 @@
+ok   gate-signature-fails                         contradicted Sanction Gate signature does not verify
+ok   gate-signature-not-checked                   unresolved   Sanction Gate signature not checked
+ok   no-established-mapping-for-the-approval      unresolved   no established mapping for the AMEP approval named by target
+ok   no-reference-keeps-the-native-result         absent       no reference: AMEP's native result stands unchanged
+ok   proposal-hash-differs-from-the-mapping       contradicted proposal_hash differs between the withdrawal, the issuance and the mapping
+ok   receipt-edited-after-the-reference-was-signed contradicted digest of the receipt differs from the signed reference
+ok   superseded-issuance-receipt-missing          unresolved   superseded issuance receipt not available
+ok   verified                                     verified     digest, identity and signature all bind
+ok   withdrawal-receipt-missing                   unresolved   withdrawal receipt not available
+ok   zambo-1-referenced-receipt-is-not-an-open-withdrawal contradicted the receipt is not an open withdrawal
+ok   zambo-2-malformed-reference-uppercase-hex    unresolved   malformed reference
+ok   zambo-3-sanction-id-differs-in-the-issuance-only contradicted sanction_id differs between the withdrawal, the issuance and the mapping
+ok   zambo-4-withdrawal-receipt-without-supersedes unresolved   superseded issuance receipt not available
+ok   zambo-5-edited-receipt-signature-not-checked contradicted digest of the receipt differs from the signed reference
+14/14 cases as expected
